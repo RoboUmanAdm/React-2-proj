@@ -1,8 +1,15 @@
-import React from 'react';
+import { useState } from 'react';
+import { FaRegCalendarPlus } from 'react-icons/fa';
+import AddForm from './AddForm';
 
-function Main({ props }) {
+function Main() {
+  const [modalOpen, setModalOpen] = useState(false);
+  
   return (
-    <main>Main</main>
+    <main>
+      {modalOpen && (<AddForm open={setModalOpen} />)}
+      <button onClick={() => setModalOpen(true)}><FaRegCalendarPlus /></button>
+    </main>
   );
 }
 
