@@ -11,6 +11,16 @@ function AddForm({ open }) {
     const dateRef = useRef(null);
     const timeRef = useRef(null);
 
+    let {addEvent} = useContext(ContextStore);
+
+    const hadleSubmit = (e) => {
+        e.preventDefault();
+        if(correct) {
+            addEvent({title, date, time, color});
+            props.open(false);
+        }
+    }
+
     useEffect(() => {
         titleRef.current.style.display = "none";
         dateRef.current.style.display = "none";
@@ -112,6 +122,7 @@ function AddForm({ open }) {
                         className="w-full rounded-xl bg-indigo-600 px-5 py-3.5 font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
                         disabled={!title || !date || !time}
                         type="button"
+                        onClick={handleSubmit}
                     >
                         Add event
                     </button>
