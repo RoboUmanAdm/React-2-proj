@@ -1,5 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useContext } from 'react';
 import { FaWindowClose } from "react-icons/fa";
+import { ContextStore } from '../store/ContextStore';
 
 function AddForm({ open }) {
     const [title, setTitle] = useState('');
